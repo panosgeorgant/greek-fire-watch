@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T14:52:51.086111+02:00",
+  "region": "Greece",
+  "source_status": {
+    "FIRMS": "ok",
+    "EFFIS": "error: EFFIS WFS returned a non-JSON (likely error) response: <!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\">\n  <head>\n    <meta charset=\"utf-8\" />\n<meta name=\"description\" content=\"This service is temporarily unavailable until 4 January.\" />\n<meta name=\"keywords\" content=\"applied sciences\" />\n<link rel=\"canonical\" href=\"https://join",
+    "CivilProtectionRSS": "error: Failed to fetch Civil Protection RSS (403 Client Error: Forbidden for url: https://civilprotection.gov.gr/cp_hartes.rss) — response body: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access \"http&#58;&#47;&#47;civilprotection&#46;gov&#46;gr&#47;cp&#95;hartes&#46;rss\" on this server.<P> Reference&#32;&#35;18&#46;1f51c317&#46;1798203173&#46;672bae58 <P>https&#58;&#47;&#47;"
+  },
+  "summary": {
+    "total_detections": 0,
+    "by_source": {},
+    "top_regions": []
+  },
+  "detections": [],
+  "news": []
+}
