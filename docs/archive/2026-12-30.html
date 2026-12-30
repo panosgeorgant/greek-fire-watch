@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greek Fire Watch — 2026-12-30</title>
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --panel: #ffffff;
+    --border: #e2ddd6;
+    --text: #24211d;
+    --muted: #6b6459;
+    --accent: #c1440e;
+    --accent-soft: #fbe9e2;
+    --ok: #2e7d32;
+    --warn: #b8860b;
+    --err: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  header.page { margin-bottom: 1.5rem; }
+  header.page h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+  header.page .meta { color: var(--muted); font-size: 0.9rem; }
+  header.page .meta a { color: var(--accent); text-decoration: none; }
+  header.page .meta a:hover { text-decoration: underline; }
+
+  .status-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 2rem; }
+  .status-badge {
+    font-size: 0.78rem; padding: 0.2rem 0.6rem; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--muted);
+  }
+  .status-badge.ok { color: var(--ok); border-color: var(--ok); }
+  .status-badge.disabled { color: var(--muted); }
+  .status-badge.skipped { color: var(--warn); border-color: var(--warn); }
+  .status-badge.error { color: var(--err); border-color: var(--err); }
+
+  section { margin-bottom: 2.5rem; }
+  section h2 {
+    font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); margin-bottom: 0.75rem;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem;
+  }
+  .card .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+  .card .label { color: var(--muted); font-size: 0.85rem; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 10px; overflow: hidden; }
+  table caption { text-align: left; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  tbody tr:hover { background: #faf7f4; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .table-scroll table { border: none; border-radius: 0; }
+
+  .news-list { display: flex; flex-direction: column; gap: 0.9rem; }
+  .news-item {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.1rem;
+  }
+  .news-item h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+  .news-item h3 a { color: var(--text); text-decoration: none; }
+  .news-item h3 a:hover { color: var(--accent); }
+  .news-item .date { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.35rem; }
+  .news-item p { margin: 0; font-size: 0.9rem; }
+
+  .empty { color: var(--muted); font-style: italic; padding: 0.75rem 0; }
+
+  .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem 0.5rem; }
+  .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart-svg .gridline { stroke: var(--border); stroke-width: 1; }
+  .chart-svg .axis-label { fill: var(--muted); font-size: 10px; }
+  .chart-svg .area { fill: var(--accent); fill-opacity: 0.1; }
+  .chart-svg .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart-svg .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; r: 4; }
+  .chart-svg .hit { fill: transparent; cursor: crosshair; }
+  .chart-svg .end-label { fill: var(--text); font-size: 11px; font-weight: 600; }
+  .chart-svg .crosshair { stroke: var(--muted); stroke-width: 1; opacity: 0; pointer-events: none; }
+  .chart-tooltip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.1s;
+    background: var(--text); color: #fff; font-size: 0.78rem; padding: 0.35rem 0.55rem;
+    border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%);
+  }
+  .chart-tooltip .val { font-weight: 700; }
+  .chart-wrap { position: relative; }
+
+  details.table-view summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; margin: 0.5rem 0 0; }
+  details.table-view table { margin-top: 0.5rem; }
+
+  footer.page { border-top: 1px solid var(--border); padding-top: 1.25rem; color: var(--muted); font-size: 0.82rem; }
+  footer.page a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <h1>🔥 Greek Fire Watch</h1>
+    <div class="meta">
+      Daily report for <strong>2026-12-30</strong> (Greece)
+      &middot; generated 2026-12-30T15:28:03.306390+02:00
+      &middot; <a href="../archive/index.html">archive</a>
+    </div>
+    <div class="status-row">
+      
+        
+        <span class="status-badge ok">
+          FIRMS: ok
+        </span>
+      
+        
+        <span class="status-badge error">
+          EFFIS: error: EFFIS WFS returned a non-JSON (likely error) response: &lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34; dir=&#34;ltr&#34; prefix=&#34;og: https://ogp.me/ns#&#34;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&#34;utf-8&#34; /&gt;
+&lt;meta name=&#34;description&#34; content=&#34;This service is temporarily unavailable until 4 January.&#34; /&gt;
+&lt;meta name=&#34;keywords&#34; content=&#34;applied sciences&#34; /&gt;
+&lt;link rel=&#34;canonical&#34; href=&#34;https://join
+        </span>
+      
+        
+        <span class="status-badge error">
+          CivilProtectionRSS: error: Failed to fetch Civil Protection RSS (403 Client Error: Forbidden for url: https://civilprotection.gov.gr/cp_hartes.rss) — response body: &lt;HTML&gt;&lt;HEAD&gt; &lt;TITLE&gt;Access Denied&lt;/TITLE&gt; &lt;/HEAD&gt;&lt;BODY&gt; &lt;H1&gt;Access Denied&lt;/H1&gt;   You don&#39;t have permission to access &#34;http&amp;#58;&amp;#47;&amp;#47;civilprotection&amp;#46;gov&amp;#46;gr&amp;#47;cp&amp;#95;hartes&amp;#46;rss&#34; on this server.&lt;P&gt; Reference&amp;#32;&amp;#35;18&amp;#46;4b793517&amp;#46;1798637285&amp;#46;30ac6004 &lt;P&gt;https&amp;#58;&amp;#47;&amp;#47;
+        </span>
+      
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="num">0</div>
+        <div class="label">Active fire detections</div>
+      </div>
+      
+      <div class="card">
+        <div class="num">0</div>
+        <div class="label">Civil Protection news items</div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section>
+    <h2>History (all-time)</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="num">140</div>
+        <div class="label">Days tracked</div>
+      </div>
+      <div class="card">
+        <div class="num">286</div>
+        <div class="label">All-time detections</div>
+      </div>
+      <div class="card">
+        <div class="num">2.0</div>
+        <div class="label">Avg detections / day</div>
+      </div>
+    </div>
+
+    
+    <div class="chart-card" style="margin-top:1rem;">
+      <div class="chart-wrap">
+        <svg class="chart-svg" viewBox="0 0 640 220" id="trend-chart">
+          
+          <line class="gridline" x1="36" x2="628" y1="192.0" y2="192.0"></line>
+          <text class="axis-label" x="4" y="195.0">0</text>
+          
+          <line class="gridline" x1="36" x2="628" y1="148.0" y2="148.0"></line>
+          <text class="axis-label" x="4" y="151.0">25</text>
+          
+          <line class="gridline" x1="36" x2="628" y1="104.0" y2="104.0"></line>
+          <text class="axis-label" x="4" y="107.0">50</text>
+          
+          <line class="gridline" x1="36" x2="628" y1="60.0" y2="60.0"></line>
+          <text class="axis-label" x="4" y="63.0">75</text>
+          
+          <line class="gridline" x1="36" x2="628" y1="16.0" y2="16.0"></line>
+          <text class="axis-label" x="4" y="19.0">100</text>
+          
+          
+          <text class="axis-label" x="36.0" y="212" text-anchor="middle">08-10</text>
+          
+          <text class="axis-label" x="112.66" y="212" text-anchor="middle">08-28</text>
+          
+          <text class="axis-label" x="189.32" y="212" text-anchor="middle">09-15</text>
+          
+          <text class="axis-label" x="265.99" y="212" text-anchor="middle">10-03</text>
+          
+          <text class="axis-label" x="342.65" y="212" text-anchor="middle">10-21</text>
+          
+          <text class="axis-label" x="419.31" y="212" text-anchor="middle">11-08</text>
+          
+          <text class="axis-label" x="495.97" y="212" text-anchor="middle">11-26</text>
+          
+          <text class="axis-label" x="572.63" y="212" text-anchor="middle">12-17</text>
+          
+          <text class="axis-label" x="628.0" y="212" text-anchor="middle">12-30</text>
+          
+          <path class="area" d="M 36.0,100.48 L 40.26,192.0 L 44.52,151.52 L 48.78,181.44 L 53.04,192.0 L 57.29,192.0 L 61.55,153.28 L 65.81,192.0 L 70.07,190.24 L 74.33,188.48 L 78.59,188.48 L 82.85,188.48 L 87.11,186.72 L 91.37,179.68 L 95.63,183.2 L 99.88,183.2 L 104.14,188.48 L 108.4,188.48 L 112.66,190.24 L 116.92,188.48 L 121.18,190.24 L 125.44,183.2 L 129.7,192.0 L 133.96,186.72 L 138.22,183.2 L 142.47,188.48 L 146.73,192.0 L 150.99,169.12 L 155.25,156.8 L 159.51,192.0 L 163.77,184.96 L 168.03,192.0 L 172.29,183.2 L 176.55,186.72 L 180.81,190.24 L 185.06,188.48 L 189.32,190.24 L 193.58,192.0 L 197.84,188.48 L 202.1,184.96 L 206.36,186.72 L 210.62,192.0 L 214.88,184.96 L 219.14,190.24 L 223.4,190.24 L 227.65,192.0 L 231.91,184.96 L 236.17,192.0 L 240.43,192.0 L 244.69,192.0 L 248.95,192.0 L 253.21,192.0 L 257.47,190.24 L 261.73,186.72 L 265.99,186.72 L 270.24,183.2 L 274.5,176.16 L 278.76,170.88 L 283.02,184.96 L 287.28,192.0 L 291.54,188.48 L 295.8,192.0 L 300.06,186.72 L 304.32,188.48 L 308.58,192.0 L 312.83,192.0 L 317.09,192.0 L 321.35,190.24 L 325.61,192.0 L 329.87,192.0 L 334.13,184.96 L 338.39,188.48 L 342.65,188.48 L 346.91,192.0 L 351.17,183.2 L 355.42,186.72 L 359.68,192.0 L 363.94,192.0 L 368.2,192.0 L 372.46,192.0 L 376.72,190.24 L 380.98,192.0 L 385.24,192.0 L 389.5,192.0 L 393.76,186.72 L 398.01,192.0 L 402.27,192.0 L 406.53,192.0 L 410.79,192.0 L 415.05,192.0 L 419.31,192.0 L 423.57,192.0 L 427.83,192.0 L 432.09,192.0 L 436.35,192.0 L 440.6,192.0 L 444.86,192.0 L 449.12,192.0 L 453.38,192.0 L 457.64,192.0 L 461.9,192.0 L 466.16,192.0 L 470.42,192.0 L 474.68,192.0 L 478.94,192.0 L 483.19,192.0 L 487.45,192.0 L 491.71,192.0 L 495.97,192.0 L 500.23,192.0 L 504.49,192.0 L 508.75,192.0 L 513.01,192.0 L 517.27,192.0 L 521.53,192.0 L 525.78,192.0 L 530.04,192.0 L 534.3,192.0 L 538.56,192.0 L 542.82,192.0 L 547.08,192.0 L 551.34,192.0 L 555.6,192.0 L 559.86,192.0 L 564.12,192.0 L 568.37,192.0 L 572.63,192.0 L 576.89,192.0 L 581.15,192.0 L 585.41,192.0 L 589.67,192.0 L 593.93,192.0 L 598.19,192.0 L 602.45,192.0 L 606.71,192.0 L 610.96,192.0 L 615.22,192.0 L 619.48,192.0 L 623.74,192.0 L 628.0,192.0 L 628.0,192 L 36.0,192 Z"></path>
+          <path class="line" d="M 36.0,100.48 L 40.26,192.0 L 44.52,151.52 L 48.78,181.44 L 53.04,192.0 L 57.29,192.0 L 61.55,153.28 L 65.81,192.0 L 70.07,190.24 L 74.33,188.48 L 78.59,188.48 L 82.85,188.48 L 87.11,186.72 L 91.37,179.68 L 95.63,183.2 L 99.88,183.2 L 104.14,188.48 L 108.4,188.48 L 112.66,190.24 L 116.92,188.48 L 121.18,190.24 L 125.44,183.2 L 129.7,192.0 L 133.96,186.72 L 138.22,183.2 L 142.47,188.48 L 146.73,192.0 L 150.99,169.12 L 155.25,156.8 L 159.51,192.0 L 163.77,184.96 L 168.03,192.0 L 172.29,183.2 L 176.55,186.72 L 180.81,190.24 L 185.06,188.48 L 189.32,190.24 L 193.58,192.0 L 197.84,188.48 L 202.1,184.96 L 206.36,186.72 L 210.62,192.0 L 214.88,184.96 L 219.14,190.24 L 223.4,190.24 L 227.65,192.0 L 231.91,184.96 L 236.17,192.0 L 240.43,192.0 L 244.69,192.0 L 248.95,192.0 L 253.21,192.0 L 257.47,190.24 L 261.73,186.72 L 265.99,186.72 L 270.24,183.2 L 274.5,176.16 L 278.76,170.88 L 283.02,184.96 L 287.28,192.0 L 291.54,188.48 L 295.8,192.0 L 300.06,186.72 L 304.32,188.48 L 308.58,192.0 L 312.83,192.0 L 317.09,192.0 L 321.35,190.24 L 325.61,192.0 L 329.87,192.0 L 334.13,184.96 L 338.39,188.48 L 342.65,188.48 L 346.91,192.0 L 351.17,183.2 L 355.42,186.72 L 359.68,192.0 L 363.94,192.0 L 368.2,192.0 L 372.46,192.0 L 376.72,190.24 L 380.98,192.0 L 385.24,192.0 L 389.5,192.0 L 393.76,186.72 L 398.01,192.0 L 402.27,192.0 L 406.53,192.0 L 410.79,192.0 L 415.05,192.0 L 419.31,192.0 L 423.57,192.0 L 427.83,192.0 L 432.09,192.0 L 436.35,192.0 L 440.6,192.0 L 444.86,192.0 L 449.12,192.0 L 453.38,192.0 L 457.64,192.0 L 461.9,192.0 L 466.16,192.0 L 470.42,192.0 L 474.68,192.0 L 478.94,192.0 L 483.19,192.0 L 487.45,192.0 L 491.71,192.0 L 495.97,192.0 L 500.23,192.0 L 504.49,192.0 L 508.75,192.0 L 513.01,192.0 L 517.27,192.0 L 521.53,192.0 L 525.78,192.0 L 530.04,192.0 L 534.3,192.0 L 538.56,192.0 L 542.82,192.0 L 547.08,192.0 L 551.34,192.0 L 555.6,192.0 L 559.86,192.0 L 564.12,192.0 L 568.37,192.0 L 572.63,192.0 L 576.89,192.0 L 581.15,192.0 L 585.41,192.0 L 589.67,192.0 L 593.93,192.0 L 598.19,192.0 L 602.45,192.0 L 606.71,192.0 L 610.96,192.0 L 615.22,192.0 L 619.48,192.0 L 623.74,192.0 L 628.0,192.0"></path>
+          
+          <text class="end-label" x="622.0" y="182.0" text-anchor="end">0</text>
+          
+          <circle class="dot" cx="36.0" cy="100.48"></circle>
+          <circle class="hit" cx="36.0" cy="100.48" r="14" data-date="2026-08-10" data-total="52" tabindex="0"></circle>
+          
+          <circle class="dot" cx="40.26" cy="192.0"></circle>
+          <circle class="hit" cx="40.26" cy="192.0" r="14" data-date="2026-08-11" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="44.52" cy="151.52"></circle>
+          <circle class="hit" cx="44.52" cy="151.52" r="14" data-date="2026-08-12" data-total="23" tabindex="0"></circle>
+          
+          <circle class="dot" cx="48.78" cy="181.44"></circle>
+          <circle class="hit" cx="48.78" cy="181.44" r="14" data-date="2026-08-13" data-total="6" tabindex="0"></circle>
+          
+          <circle class="dot" cx="53.04" cy="192.0"></circle>
+          <circle class="hit" cx="53.04" cy="192.0" r="14" data-date="2026-08-14" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="57.29" cy="192.0"></circle>
+          <circle class="hit" cx="57.29" cy="192.0" r="14" data-date="2026-08-15" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="61.55" cy="153.28"></circle>
+          <circle class="hit" cx="61.55" cy="153.28" r="14" data-date="2026-08-16" data-total="22" tabindex="0"></circle>
+          
+          <circle class="dot" cx="65.81" cy="192.0"></circle>
+          <circle class="hit" cx="65.81" cy="192.0" r="14" data-date="2026-08-17" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="70.07" cy="190.24"></circle>
+          <circle class="hit" cx="70.07" cy="190.24" r="14" data-date="2026-08-18" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="74.33" cy="188.48"></circle>
+          <circle class="hit" cx="74.33" cy="188.48" r="14" data-date="2026-08-19" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="78.59" cy="188.48"></circle>
+          <circle class="hit" cx="78.59" cy="188.48" r="14" data-date="2026-08-20" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="82.85" cy="188.48"></circle>
+          <circle class="hit" cx="82.85" cy="188.48" r="14" data-date="2026-08-21" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="87.11" cy="186.72"></circle>
+          <circle class="hit" cx="87.11" cy="186.72" r="14" data-date="2026-08-22" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="91.37" cy="179.68"></circle>
+          <circle class="hit" cx="91.37" cy="179.68" r="14" data-date="2026-08-23" data-total="7" tabindex="0"></circle>
+          
+          <circle class="dot" cx="95.63" cy="183.2"></circle>
+          <circle class="hit" cx="95.63" cy="183.2" r="14" data-date="2026-08-24" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="99.88" cy="183.2"></circle>
+          <circle class="hit" cx="99.88" cy="183.2" r="14" data-date="2026-08-25" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="104.14" cy="188.48"></circle>
+          <circle class="hit" cx="104.14" cy="188.48" r="14" data-date="2026-08-26" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="108.4" cy="188.48"></circle>
+          <circle class="hit" cx="108.4" cy="188.48" r="14" data-date="2026-08-27" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="112.66" cy="190.24"></circle>
+          <circle class="hit" cx="112.66" cy="190.24" r="14" data-date="2026-08-28" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="116.92" cy="188.48"></circle>
+          <circle class="hit" cx="116.92" cy="188.48" r="14" data-date="2026-08-29" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="121.18" cy="190.24"></circle>
+          <circle class="hit" cx="121.18" cy="190.24" r="14" data-date="2026-08-30" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="125.44" cy="183.2"></circle>
+          <circle class="hit" cx="125.44" cy="183.2" r="14" data-date="2026-08-31" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="129.7" cy="192.0"></circle>
+          <circle class="hit" cx="129.7" cy="192.0" r="14" data-date="2026-09-01" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="133.96" cy="186.72"></circle>
+          <circle class="hit" cx="133.96" cy="186.72" r="14" data-date="2026-09-02" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="138.22" cy="183.2"></circle>
+          <circle class="hit" cx="138.22" cy="183.2" r="14" data-date="2026-09-03" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="142.47" cy="188.48"></circle>
+          <circle class="hit" cx="142.47" cy="188.48" r="14" data-date="2026-09-04" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="146.73" cy="192.0"></circle>
+          <circle class="hit" cx="146.73" cy="192.0" r="14" data-date="2026-09-05" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="150.99" cy="169.12"></circle>
+          <circle class="hit" cx="150.99" cy="169.12" r="14" data-date="2026-09-06" data-total="13" tabindex="0"></circle>
+          
+          <circle class="dot" cx="155.25" cy="156.8"></circle>
+          <circle class="hit" cx="155.25" cy="156.8" r="14" data-date="2026-09-07" data-total="20" tabindex="0"></circle>
+          
+          <circle class="dot" cx="159.51" cy="192.0"></circle>
+          <circle class="hit" cx="159.51" cy="192.0" r="14" data-date="2026-09-08" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="163.77" cy="184.96"></circle>
+          <circle class="hit" cx="163.77" cy="184.96" r="14" data-date="2026-09-09" data-total="4" tabindex="0"></circle>
+          
+          <circle class="dot" cx="168.03" cy="192.0"></circle>
+          <circle class="hit" cx="168.03" cy="192.0" r="14" data-date="2026-09-10" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="172.29" cy="183.2"></circle>
+          <circle class="hit" cx="172.29" cy="183.2" r="14" data-date="2026-09-11" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="176.55" cy="186.72"></circle>
+          <circle class="hit" cx="176.55" cy="186.72" r="14" data-date="2026-09-12" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="180.81" cy="190.24"></circle>
+          <circle class="hit" cx="180.81" cy="190.24" r="14" data-date="2026-09-13" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="185.06" cy="188.48"></circle>
+          <circle class="hit" cx="185.06" cy="188.48" r="14" data-date="2026-09-14" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="189.32" cy="190.24"></circle>
+          <circle class="hit" cx="189.32" cy="190.24" r="14" data-date="2026-09-15" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="193.58" cy="192.0"></circle>
+          <circle class="hit" cx="193.58" cy="192.0" r="14" data-date="2026-09-16" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="197.84" cy="188.48"></circle>
+          <circle class="hit" cx="197.84" cy="188.48" r="14" data-date="2026-09-17" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="202.1" cy="184.96"></circle>
+          <circle class="hit" cx="202.1" cy="184.96" r="14" data-date="2026-09-18" data-total="4" tabindex="0"></circle>
+          
+          <circle class="dot" cx="206.36" cy="186.72"></circle>
+          <circle class="hit" cx="206.36" cy="186.72" r="14" data-date="2026-09-19" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="210.62" cy="192.0"></circle>
+          <circle class="hit" cx="210.62" cy="192.0" r="14" data-date="2026-09-20" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="214.88" cy="184.96"></circle>
+          <circle class="hit" cx="214.88" cy="184.96" r="14" data-date="2026-09-21" data-total="4" tabindex="0"></circle>
+          
+          <circle class="dot" cx="219.14" cy="190.24"></circle>
+          <circle class="hit" cx="219.14" cy="190.24" r="14" data-date="2026-09-22" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="223.4" cy="190.24"></circle>
+          <circle class="hit" cx="223.4" cy="190.24" r="14" data-date="2026-09-23" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="227.65" cy="192.0"></circle>
+          <circle class="hit" cx="227.65" cy="192.0" r="14" data-date="2026-09-24" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="231.91" cy="184.96"></circle>
+          <circle class="hit" cx="231.91" cy="184.96" r="14" data-date="2026-09-25" data-total="4" tabindex="0"></circle>
+          
+          <circle class="dot" cx="236.17" cy="192.0"></circle>
+          <circle class="hit" cx="236.17" cy="192.0" r="14" data-date="2026-09-26" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="240.43" cy="192.0"></circle>
+          <circle class="hit" cx="240.43" cy="192.0" r="14" data-date="2026-09-27" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="244.69" cy="192.0"></circle>
+          <circle class="hit" cx="244.69" cy="192.0" r="14" data-date="2026-09-28" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="248.95" cy="192.0"></circle>
+          <circle class="hit" cx="248.95" cy="192.0" r="14" data-date="2026-09-29" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="253.21" cy="192.0"></circle>
+          <circle class="hit" cx="253.21" cy="192.0" r="14" data-date="2026-09-30" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="257.47" cy="190.24"></circle>
+          <circle class="hit" cx="257.47" cy="190.24" r="14" data-date="2026-10-01" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="261.73" cy="186.72"></circle>
+          <circle class="hit" cx="261.73" cy="186.72" r="14" data-date="2026-10-02" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="265.99" cy="186.72"></circle>
+          <circle class="hit" cx="265.99" cy="186.72" r="14" data-date="2026-10-03" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="270.24" cy="183.2"></circle>
+          <circle class="hit" cx="270.24" cy="183.2" r="14" data-date="2026-10-04" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="274.5" cy="176.16"></circle>
+          <circle class="hit" cx="274.5" cy="176.16" r="14" data-date="2026-10-05" data-total="9" tabindex="0"></circle>
+          
+          <circle class="dot" cx="278.76" cy="170.88"></circle>
+          <circle class="hit" cx="278.76" cy="170.88" r="14" data-date="2026-10-06" data-total="12" tabindex="0"></circle>
+          
+          <circle class="dot" cx="283.02" cy="184.96"></circle>
+          <circle class="hit" cx="283.02" cy="184.96" r="14" data-date="2026-10-07" data-total="4" tabindex="0"></circle>
+          
+          <circle class="dot" cx="287.28" cy="192.0"></circle>
+          <circle class="hit" cx="287.28" cy="192.0" r="14" data-date="2026-10-08" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="291.54" cy="188.48"></circle>
+          <circle class="hit" cx="291.54" cy="188.48" r="14" data-date="2026-10-09" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="295.8" cy="192.0"></circle>
+          <circle class="hit" cx="295.8" cy="192.0" r="14" data-date="2026-10-10" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="300.06" cy="186.72"></circle>
+          <circle class="hit" cx="300.06" cy="186.72" r="14" data-date="2026-10-11" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="304.32" cy="188.48"></circle>
+          <circle class="hit" cx="304.32" cy="188.48" r="14" data-date="2026-10-12" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="308.58" cy="192.0"></circle>
+          <circle class="hit" cx="308.58" cy="192.0" r="14" data-date="2026-10-13" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="312.83" cy="192.0"></circle>
+          <circle class="hit" cx="312.83" cy="192.0" r="14" data-date="2026-10-14" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="317.09" cy="192.0"></circle>
+          <circle class="hit" cx="317.09" cy="192.0" r="14" data-date="2026-10-15" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="321.35" cy="190.24"></circle>
+          <circle class="hit" cx="321.35" cy="190.24" r="14" data-date="2026-10-16" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="325.61" cy="192.0"></circle>
+          <circle class="hit" cx="325.61" cy="192.0" r="14" data-date="2026-10-17" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="329.87" cy="192.0"></circle>
+          <circle class="hit" cx="329.87" cy="192.0" r="14" data-date="2026-10-18" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="334.13" cy="184.96"></circle>
+          <circle class="hit" cx="334.13" cy="184.96" r="14" data-date="2026-10-19" data-total="4" tabindex="0"></circle>
+          
+          <circle class="dot" cx="338.39" cy="188.48"></circle>
+          <circle class="hit" cx="338.39" cy="188.48" r="14" data-date="2026-10-20" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="342.65" cy="188.48"></circle>
+          <circle class="hit" cx="342.65" cy="188.48" r="14" data-date="2026-10-21" data-total="2" tabindex="0"></circle>
+          
+          <circle class="dot" cx="346.91" cy="192.0"></circle>
+          <circle class="hit" cx="346.91" cy="192.0" r="14" data-date="2026-10-22" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="351.17" cy="183.2"></circle>
+          <circle class="hit" cx="351.17" cy="183.2" r="14" data-date="2026-10-23" data-total="5" tabindex="0"></circle>
+          
+          <circle class="dot" cx="355.42" cy="186.72"></circle>
+          <circle class="hit" cx="355.42" cy="186.72" r="14" data-date="2026-10-24" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="359.68" cy="192.0"></circle>
+          <circle class="hit" cx="359.68" cy="192.0" r="14" data-date="2026-10-25" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="363.94" cy="192.0"></circle>
+          <circle class="hit" cx="363.94" cy="192.0" r="14" data-date="2026-10-26" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="368.2" cy="192.0"></circle>
+          <circle class="hit" cx="368.2" cy="192.0" r="14" data-date="2026-10-27" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="372.46" cy="192.0"></circle>
+          <circle class="hit" cx="372.46" cy="192.0" r="14" data-date="2026-10-28" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="376.72" cy="190.24"></circle>
+          <circle class="hit" cx="376.72" cy="190.24" r="14" data-date="2026-10-29" data-total="1" tabindex="0"></circle>
+          
+          <circle class="dot" cx="380.98" cy="192.0"></circle>
+          <circle class="hit" cx="380.98" cy="192.0" r="14" data-date="2026-10-30" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="385.24" cy="192.0"></circle>
+          <circle class="hit" cx="385.24" cy="192.0" r="14" data-date="2026-10-31" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="389.5" cy="192.0"></circle>
+          <circle class="hit" cx="389.5" cy="192.0" r="14" data-date="2026-11-01" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="393.76" cy="186.72"></circle>
+          <circle class="hit" cx="393.76" cy="186.72" r="14" data-date="2026-11-02" data-total="3" tabindex="0"></circle>
+          
+          <circle class="dot" cx="398.01" cy="192.0"></circle>
+          <circle class="hit" cx="398.01" cy="192.0" r="14" data-date="2026-11-03" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="402.27" cy="192.0"></circle>
+          <circle class="hit" cx="402.27" cy="192.0" r="14" data-date="2026-11-04" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="406.53" cy="192.0"></circle>
+          <circle class="hit" cx="406.53" cy="192.0" r="14" data-date="2026-11-05" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="410.79" cy="192.0"></circle>
+          <circle class="hit" cx="410.79" cy="192.0" r="14" data-date="2026-11-06" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="415.05" cy="192.0"></circle>
+          <circle class="hit" cx="415.05" cy="192.0" r="14" data-date="2026-11-07" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="419.31" cy="192.0"></circle>
+          <circle class="hit" cx="419.31" cy="192.0" r="14" data-date="2026-11-08" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="423.57" cy="192.0"></circle>
+          <circle class="hit" cx="423.57" cy="192.0" r="14" data-date="2026-11-09" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="427.83" cy="192.0"></circle>
+          <circle class="hit" cx="427.83" cy="192.0" r="14" data-date="2026-11-10" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="432.09" cy="192.0"></circle>
+          <circle class="hit" cx="432.09" cy="192.0" r="14" data-date="2026-11-11" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="436.35" cy="192.0"></circle>
+          <circle class="hit" cx="436.35" cy="192.0" r="14" data-date="2026-11-12" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="440.6" cy="192.0"></circle>
+          <circle class="hit" cx="440.6" cy="192.0" r="14" data-date="2026-11-13" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="444.86" cy="192.0"></circle>
+          <circle class="hit" cx="444.86" cy="192.0" r="14" data-date="2026-11-14" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="449.12" cy="192.0"></circle>
+          <circle class="hit" cx="449.12" cy="192.0" r="14" data-date="2026-11-15" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="453.38" cy="192.0"></circle>
+          <circle class="hit" cx="453.38" cy="192.0" r="14" data-date="2026-11-16" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="457.64" cy="192.0"></circle>
+          <circle class="hit" cx="457.64" cy="192.0" r="14" data-date="2026-11-17" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="461.9" cy="192.0"></circle>
+          <circle class="hit" cx="461.9" cy="192.0" r="14" data-date="2026-11-18" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="466.16" cy="192.0"></circle>
+          <circle class="hit" cx="466.16" cy="192.0" r="14" data-date="2026-11-19" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="470.42" cy="192.0"></circle>
+          <circle class="hit" cx="470.42" cy="192.0" r="14" data-date="2026-11-20" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="474.68" cy="192.0"></circle>
+          <circle class="hit" cx="474.68" cy="192.0" r="14" data-date="2026-11-21" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="478.94" cy="192.0"></circle>
+          <circle class="hit" cx="478.94" cy="192.0" r="14" data-date="2026-11-22" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="483.19" cy="192.0"></circle>
+          <circle class="hit" cx="483.19" cy="192.0" r="14" data-date="2026-11-23" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="487.45" cy="192.0"></circle>
+          <circle class="hit" cx="487.45" cy="192.0" r="14" data-date="2026-11-24" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="491.71" cy="192.0"></circle>
+          <circle class="hit" cx="491.71" cy="192.0" r="14" data-date="2026-11-25" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="495.97" cy="192.0"></circle>
+          <circle class="hit" cx="495.97" cy="192.0" r="14" data-date="2026-11-26" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="500.23" cy="192.0"></circle>
+          <circle class="hit" cx="500.23" cy="192.0" r="14" data-date="2026-11-27" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="504.49" cy="192.0"></circle>
+          <circle class="hit" cx="504.49" cy="192.0" r="14" data-date="2026-11-28" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="508.75" cy="192.0"></circle>
+          <circle class="hit" cx="508.75" cy="192.0" r="14" data-date="2026-11-29" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="513.01" cy="192.0"></circle>
+          <circle class="hit" cx="513.01" cy="192.0" r="14" data-date="2026-11-30" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="517.27" cy="192.0"></circle>
+          <circle class="hit" cx="517.27" cy="192.0" r="14" data-date="2026-12-02" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="521.53" cy="192.0"></circle>
+          <circle class="hit" cx="521.53" cy="192.0" r="14" data-date="2026-12-03" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="525.78" cy="192.0"></circle>
+          <circle class="hit" cx="525.78" cy="192.0" r="14" data-date="2026-12-04" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="530.04" cy="192.0"></circle>
+          <circle class="hit" cx="530.04" cy="192.0" r="14" data-date="2026-12-05" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="534.3" cy="192.0"></circle>
+          <circle class="hit" cx="534.3" cy="192.0" r="14" data-date="2026-12-06" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="538.56" cy="192.0"></circle>
+          <circle class="hit" cx="538.56" cy="192.0" r="14" data-date="2026-12-07" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="542.82" cy="192.0"></circle>
+          <circle class="hit" cx="542.82" cy="192.0" r="14" data-date="2026-12-08" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="547.08" cy="192.0"></circle>
+          <circle class="hit" cx="547.08" cy="192.0" r="14" data-date="2026-12-09" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="551.34" cy="192.0"></circle>
+          <circle class="hit" cx="551.34" cy="192.0" r="14" data-date="2026-12-10" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="555.6" cy="192.0"></circle>
+          <circle class="hit" cx="555.6" cy="192.0" r="14" data-date="2026-12-12" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="559.86" cy="192.0"></circle>
+          <circle class="hit" cx="559.86" cy="192.0" r="14" data-date="2026-12-13" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="564.12" cy="192.0"></circle>
+          <circle class="hit" cx="564.12" cy="192.0" r="14" data-date="2026-12-15" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="568.37" cy="192.0"></circle>
+          <circle class="hit" cx="568.37" cy="192.0" r="14" data-date="2026-12-16" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="572.63" cy="192.0"></circle>
+          <circle class="hit" cx="572.63" cy="192.0" r="14" data-date="2026-12-17" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="576.89" cy="192.0"></circle>
+          <circle class="hit" cx="576.89" cy="192.0" r="14" data-date="2026-12-18" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="581.15" cy="192.0"></circle>
+          <circle class="hit" cx="581.15" cy="192.0" r="14" data-date="2026-12-19" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="585.41" cy="192.0"></circle>
+          <circle class="hit" cx="585.41" cy="192.0" r="14" data-date="2026-12-20" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="589.67" cy="192.0"></circle>
+          <circle class="hit" cx="589.67" cy="192.0" r="14" data-date="2026-12-21" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="593.93" cy="192.0"></circle>
+          <circle class="hit" cx="593.93" cy="192.0" r="14" data-date="2026-12-22" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="598.19" cy="192.0"></circle>
+          <circle class="hit" cx="598.19" cy="192.0" r="14" data-date="2026-12-23" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="602.45" cy="192.0"></circle>
+          <circle class="hit" cx="602.45" cy="192.0" r="14" data-date="2026-12-24" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="606.71" cy="192.0"></circle>
+          <circle class="hit" cx="606.71" cy="192.0" r="14" data-date="2026-12-25" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="610.96" cy="192.0"></circle>
+          <circle class="hit" cx="610.96" cy="192.0" r="14" data-date="2026-12-26" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="615.22" cy="192.0"></circle>
+          <circle class="hit" cx="615.22" cy="192.0" r="14" data-date="2026-12-27" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="619.48" cy="192.0"></circle>
+          <circle class="hit" cx="619.48" cy="192.0" r="14" data-date="2026-12-28" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="623.74" cy="192.0"></circle>
+          <circle class="hit" cx="623.74" cy="192.0" r="14" data-date="2026-12-29" data-total="0" tabindex="0"></circle>
+          
+          <circle class="dot" cx="628.0" cy="192.0"></circle>
+          <circle class="hit" cx="628.0" cy="192.0" r="14" data-date="2026-12-30" data-total="0" tabindex="0"></circle>
+          
+          <line class="crosshair" id="trend-crosshair" y1="16" y2="192"></line>
+        </svg>
+        <div class="chart-tooltip" id="trend-tooltip"><span class="val"></span> on <span class="date"></span></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var svg = document.getElementById('trend-chart');
+        var tooltip = document.getElementById('trend-tooltip');
+        var crosshair = document.getElementById('trend-crosshair');
+        var valEl = tooltip.querySelector('.val');
+        var dateEl = tooltip.querySelector('.date');
+        var chartWidth = 640;
+
+        function show(e) {
+          var hit = e.currentTarget;
+          var cx = hit.getAttribute('cx');
+          var cy = hit.getAttribute('cy');
+          var total = hit.getAttribute('data-total');
+          var date = hit.getAttribute('data-date');
+          valEl.textContent = total + (total === '1' ? ' detection' : ' detections');
+          dateEl.textContent = date;
+          crosshair.setAttribute('x1', cx);
+          crosshair.setAttribute('x2', cx);
+          crosshair.style.opacity = 1;
+          var rect = svg.getBoundingClientRect();
+          var scale = rect.width / chartWidth;
+          tooltip.style.left = (cx * scale) + 'px';
+          tooltip.style.top = (cy * scale) + 'px';
+          tooltip.style.opacity = 1;
+        }
+        function hide() {
+          crosshair.style.opacity = 0;
+          tooltip.style.opacity = 0;
+        }
+        svg.querySelectorAll('.hit').forEach(function (hit) {
+          hit.addEventListener('pointerenter', show);
+          hit.addEventListener('focus', show);
+          hit.addEventListener('pointerleave', hide);
+          hit.addEventListener('blur', hide);
+        });
+      })();
+    </script>
+    
+
+    
+    <p style="margin-top:1rem; color: var(--muted); font-size: 0.9rem;">
+      All-time most affected: Greece (placeholder dataset — replace with real regions/municipalities) (75), Central Greece (52), Central Macedonia (52), Epirus (43), Thessaly (28), East Macedonia and Thrace (14), West Macedonia (9), Attica (5), Peloponnese (4), South Aegean (2)
+    </p>
+    
+
+    <details class="table-view">
+      <summary>View daily totals as a table</summary>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Total detections</th><th>By source</th><th>News items</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><a href="../archive/2026-12-30.html">2026-12-30</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-29.html">2026-12-29</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-28.html">2026-12-28</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-27.html">2026-12-27</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-26.html">2026-12-26</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-25.html">2026-12-25</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-24.html">2026-12-24</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-23.html">2026-12-23</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-22.html">2026-12-22</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-21.html">2026-12-21</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-20.html">2026-12-20</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-19.html">2026-12-19</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-18.html">2026-12-18</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-17.html">2026-12-17</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-16.html">2026-12-16</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-15.html">2026-12-15</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-13.html">2026-12-13</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-12.html">2026-12-12</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-10.html">2026-12-10</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-09.html">2026-12-09</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-08.html">2026-12-08</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-07.html">2026-12-07</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-06.html">2026-12-06</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-05.html">2026-12-05</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-04.html">2026-12-04</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-03.html">2026-12-03</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-12-02.html">2026-12-02</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-30.html">2026-11-30</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-29.html">2026-11-29</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-28.html">2026-11-28</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-27.html">2026-11-27</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-26.html">2026-11-26</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-25.html">2026-11-25</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-24.html">2026-11-24</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-23.html">2026-11-23</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-22.html">2026-11-22</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-21.html">2026-11-21</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-20.html">2026-11-20</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-19.html">2026-11-19</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-18.html">2026-11-18</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-17.html">2026-11-17</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-16.html">2026-11-16</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-15.html">2026-11-15</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-14.html">2026-11-14</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-13.html">2026-11-13</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-12.html">2026-11-12</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-11.html">2026-11-11</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-10.html">2026-11-10</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-09.html">2026-11-09</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-08.html">2026-11-08</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-07.html">2026-11-07</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-06.html">2026-11-06</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-05.html">2026-11-05</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-04.html">2026-11-04</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-03.html">2026-11-03</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-02.html">2026-11-02</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-11-01.html">2026-11-01</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-31.html">2026-10-31</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-30.html">2026-10-30</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-29.html">2026-10-29</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-28.html">2026-10-28</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-27.html">2026-10-27</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-26.html">2026-10-26</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-25.html">2026-10-25</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-24.html">2026-10-24</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-23.html">2026-10-23</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-22.html">2026-10-22</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-21.html">2026-10-21</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-20.html">2026-10-20</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-19.html">2026-10-19</a></td>
+              <td>4</td>
+              <td>FIRMS: 4</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-18.html">2026-10-18</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-17.html">2026-10-17</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-16.html">2026-10-16</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-15.html">2026-10-15</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-14.html">2026-10-14</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-13.html">2026-10-13</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-12.html">2026-10-12</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-11.html">2026-10-11</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-10.html">2026-10-10</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-09.html">2026-10-09</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-08.html">2026-10-08</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-07.html">2026-10-07</a></td>
+              <td>4</td>
+              <td>FIRMS: 4</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-06.html">2026-10-06</a></td>
+              <td>12</td>
+              <td>FIRMS: 12</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-05.html">2026-10-05</a></td>
+              <td>9</td>
+              <td>FIRMS: 9</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-04.html">2026-10-04</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-03.html">2026-10-03</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-02.html">2026-10-02</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-10-01.html">2026-10-01</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-30.html">2026-09-30</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-29.html">2026-09-29</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-28.html">2026-09-28</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-27.html">2026-09-27</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-26.html">2026-09-26</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-25.html">2026-09-25</a></td>
+              <td>4</td>
+              <td>FIRMS: 4</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-24.html">2026-09-24</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-23.html">2026-09-23</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-22.html">2026-09-22</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-21.html">2026-09-21</a></td>
+              <td>4</td>
+              <td>FIRMS: 4</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-20.html">2026-09-20</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-19.html">2026-09-19</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-18.html">2026-09-18</a></td>
+              <td>4</td>
+              <td>FIRMS: 4</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-17.html">2026-09-17</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-16.html">2026-09-16</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-15.html">2026-09-15</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-14.html">2026-09-14</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-13.html">2026-09-13</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-12.html">2026-09-12</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-11.html">2026-09-11</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-10.html">2026-09-10</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-09.html">2026-09-09</a></td>
+              <td>4</td>
+              <td>FIRMS: 4</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-08.html">2026-09-08</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-07.html">2026-09-07</a></td>
+              <td>20</td>
+              <td>FIRMS: 20</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-06.html">2026-09-06</a></td>
+              <td>13</td>
+              <td>FIRMS: 13</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-05.html">2026-09-05</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-04.html">2026-09-04</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-03.html">2026-09-03</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-02.html">2026-09-02</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-09-01.html">2026-09-01</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-31.html">2026-08-31</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-30.html">2026-08-30</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-29.html">2026-08-29</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-28.html">2026-08-28</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-27.html">2026-08-27</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-26.html">2026-08-26</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-25.html">2026-08-25</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-24.html">2026-08-24</a></td>
+              <td>5</td>
+              <td>FIRMS: 5</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-23.html">2026-08-23</a></td>
+              <td>7</td>
+              <td>FIRMS: 7</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-22.html">2026-08-22</a></td>
+              <td>3</td>
+              <td>FIRMS: 3</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-21.html">2026-08-21</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-20.html">2026-08-20</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-19.html">2026-08-19</a></td>
+              <td>2</td>
+              <td>FIRMS: 2</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-18.html">2026-08-18</a></td>
+              <td>1</td>
+              <td>FIRMS: 1</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-17.html">2026-08-17</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-16.html">2026-08-16</a></td>
+              <td>22</td>
+              <td>FIRMS: 22</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-15.html">2026-08-15</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-14.html">2026-08-14</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-13.html">2026-08-13</a></td>
+              <td>6</td>
+              <td>FIRMS: 6</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-12.html">2026-08-12</a></td>
+              <td>23</td>
+              <td>FIRMS: 23</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-11.html">2026-08-11</a></td>
+              <td>0</td>
+              <td>—</td>
+              <td>0</td>
+            </tr>
+            
+            <tr>
+              <td><a href="../archive/2026-08-10.html">2026-08-10</a></td>
+              <td>52</td>
+              <td>FIRMS: 52</td>
+              <td>10</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Active fire detections</h2>
+    
+    <p class="empty">No active fire detections reported for this run.</p>
+    
+  </section>
+
+  <section>
+    <h2>Civil Protection news</h2>
+    
+    <p class="empty">No matching Civil Protection announcements for this run.</p>
+    
+  </section>
+
+  <footer class="page">
+    <p>
+      Data sources: <a href="https://firms.modaps.eosdis.gov/" target="_blank" rel="noopener">NASA FIRMS</a>,
+      <a href="https://effis.jrc.ec.europa.eu/" target="_blank" rel="noopener">EFFIS</a>,
+      Greek Civil Protection RSS. See project README for attribution details and known limitations.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
